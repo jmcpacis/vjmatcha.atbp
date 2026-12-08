@@ -317,12 +317,12 @@ const SYRUP = {"No agave":0, "Less agave":.3, "Standard agave":.42, "More agave"
 const inkOn = hex => { const n = parseInt(hex.slice(1), 16), r = n >> 16 & 255, g = n >> 8 & 255, b = n & 255; return (0.299*r + 0.587*g + 0.114*b) > 120 ? "#2B3322" : "#FFFCF6"; };
 function layersOf(id, p){
   const base = RECIPES[id];
-  if (!base){ const L = drink(id).look || {}; return [{label:"Matcha", color:L.top || "#6F9A3E", size:3}, {label:"Milk", color:"#F3EEDF", size:4}]; }
+  if (!base){ const L = drink(id).look || {}; return [{label:"Matcha", color:L.top || "#6F9A3E", size:3}, {label:"Oat milk", color:"#F3EEDF", size:4}]; }
   const out = [];
   base.forEach(l => {
     if (l.syrup){ const w = SYRUP[p.sweet]; if (w) out.push({label:"Agave", color:"#DDB36E", size:w, thin:true}); return; }
     if (l.milk){
-      if (l.milk === true) out.push({label:"Milk", color:"#F3EEDF", size:l.size});
+      if (l.milk === true) out.push({label:"Oat milk", color:"#F3EEDF", size:l.size});
       else out.push({label:`${l.milk} milk`, color:l.color, size:l.size});
       return;
     }
