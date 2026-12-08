@@ -16,6 +16,9 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Figtree,syste
 button,input,textarea{font:inherit;color:inherit}
 :focus-visible{outline:3px solid var(--brass);outline-offset:2px}
 .band{background:var(--panel)}
+/* The header stays at the top while scrolling. --hdr is its height, kept up to date by the script below. */
+header.band{position:sticky;top:0;z-index:10;box-shadow:0 1px 0 var(--line),0 6px 16px -12px rgba(40,50,30,.35)}
+html{scroll-padding-top:calc(var(--hdr,80px) + 12px)}
 .top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px max(5vw,16px);max-width:1100px;margin:auto}
 .mark{display:flex;align-items:flex-end;gap:2px;color:var(--green);text-decoration:none}
 .mark .rab{width:58px;height:54px;flex:none;margin-right:2px}
@@ -24,8 +27,9 @@ button,input,textarea{font:inherit;color:inherit}
 @media (prefers-color-scheme:dark){.mark small{color:var(--soft)}}
 .booth{font-size:14px;color:var(--soft);text-align:right}
 .wrap{max-width:1100px;margin:auto;padding:22px max(5vw,16px) 40px;display:grid;gap:22px}
-@media(min-width:900px){.wrap{grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);align-items:start}.stage{position:sticky;top:16px}}
+@media(min-width:900px){.wrap{grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);align-items:start}}
 .stage{background:var(--deep);color:#F7F1E5;border-radius:28px;padding:20px 20px 24px;display:grid;justify-items:center;text-align:center;position:relative;overflow:hidden}
+@media(min-width:900px){.stage{position:sticky;top:calc(var(--hdr,80px) + 16px)}}
 .stage::before{content:"";position:absolute;left:-20%;right:-20%;bottom:-40%;height:70%;background:radial-gradient(closest-side,var(--tint),transparent);opacity:.5;transition:background .6s}
 .bigcup{position:relative;width:min(250px,64vw)}
 .bigcup svg{display:block;width:100%;height:auto;animation:pour .45s ease-out}
@@ -571,6 +575,10 @@ $("fresh").addEventListener("click", () => {
 document.addEventListener("visibilitychange", () => { if (!document.hidden && ticket && !$("ticketView").hidden) poll(); });
 
 /* The name box starts empty so the next guest on a shared phone doesn't see the last name. */
+/* Tell the page how tall the sticky header is, so the drink card sits just under it. */
+const hdr = document.querySelector("header.band");
+const setHdr = () => document.documentElement.style.setProperty("--hdr", hdr.offsetHeight + "px");
+setHdr(); window.addEventListener("resize", setHdr);
 if (M) start();
 if (!BOOT) api("getMenu").then(m => {
   const first = !M; M = m; store.set("vj-menu", m);
