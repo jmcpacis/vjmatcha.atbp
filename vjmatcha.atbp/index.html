@@ -209,7 +209,7 @@ footer .tagline{font:600 26px/1.1 Caveat,cursive;color:var(--green);margin-botto
   <p class="note" style="text-align:center;margin-top:12px">Need to change something? Tell us at the booth with your order number.</p>
 </section>
 
-<footer><p class="tagline">Best sip starts with VJ</p><p>@vjmatcha.atbp</p></footer>
+<footer><p class="tagline">Best sips start with VJ</p><p>@vjmatcha.atbp</p></footer>
 
 <script>
 {
@@ -221,28 +221,28 @@ const BOOT = /*BOOT*/null;
 const DEMO = false;
 
 /* What's inside each drink, top of the cup to the bottom, drawn on the menu. The ids match MENU in Code.gs.
-   "milk" layers are plain milk (milk:"Biscoff" makes "Biscoff milk"), "syrup" is the agave and follows sweetness, and size is how tall the layer looks. */
+   "milk" layers are plain milk (milk:"Polvoron" makes "Polvoron milk"), "syrup" is the agave and follows sweetness, and size is how tall the layer looks. */
 const RECIPES = {
   latte:    [{label:"Matcha", color:"#6F9A3E", size:3}, {milk:true, size:4}, {syrup:true}],
   seasalt:  [{label:"Sea salt cream", color:"#EEF1EC", size:2}, {label:"Matcha", color:"#6F9A3E", size:2.4}, {milk:true, size:3.2}, {syrup:true}],
   polvoron: [{label:"Polvoron crumbs", color:"#EAD6AE", crumb:"#B8925A", size:1.3, crumbs:true}, {label:"Matcha", color:"#6F9A3E", size:2.4}, {milk:"Polvoron", color:"#E6D2AA", oat:"#DCC59A", size:3.6}, {syrup:true}],
-  biscoff:  [{label:"Biscoff crumbs", color:"#C98B4E", crumb:"#7A4A22", size:1.3, crumbs:true}, {label:"Matcha", color:"#6F9A3E", size:2.4}, {milk:"Biscoff", color:"#E2C49C", oat:"#D8B98F", size:3.4}, {syrup:true}],
+  biscoff:  [{label:"Cookie crumbs", color:"#C98B4E", crumb:"#7A4A22", size:1.3, crumbs:true}, {label:"Matcha", color:"#6F9A3E", size:2.4}, {milk:"Cookie butter", color:"#E2C49C", oat:"#D8B98F", size:3.4}, {syrup:true}],
   coconut:  [{label:"Matcha cloud", color:"#B9D18E", size:2.6}, {label:"Coconut water", color:"#E6EFE8", size:4.4}]
 };
 /* Things that aren't a layer: "spread" draws a coating on the inside of the cup, "note" says it in words. */
 const EXTRAS = {
-  biscoff: {spread:"#A8652F", note:"Biscoff spread on the inside of the cup", short:"Biscoff spread inside"}
+  biscoff: {spread:"#A8652F", note:"Cookie butter spread on the inside of the cup", short:"Cookie butter spread inside"}
 };
 
 /* Preview-only sample, used when this file is opened straight from a computer.
    The real menu, prices and payment details live in Code.gs. */
 const SAMPLE = {
   menu: [
-    {id:"latte", name:"Matcha Latte", price:180, group:"Standard drinks", desc:"Ceremonial-grade matcha over cold milk, sweetened with agave.", look:{tint:"#7FA04B",top:"#7FA04B",mid:"#F3EEDF",bot:"#F3EEDF",t:92,m:150,b:300}},
-    {id:"seasalt", name:"Sea Salt Matcha", price:210, group:"Standard drinks", desc:"Our matcha latte topped with a salty-sweet cream cloud.", look:{tint:"#9FB7A8",top:"#7FA04B",mid:"#F3EEDF",bot:"#F3EEDF",t:100,m:175,b:300,foam:true}},
+    {id:"latte", name:"Signature Matcha", price:180, group:"Standard drinks", desc:"Ceremonial-grade matcha over cold milk, sweetened with agave.", look:{tint:"#7FA04B",top:"#7FA04B",mid:"#F3EEDF",bot:"#F3EEDF",t:92,m:150,b:300}},
+    {id:"seasalt", name:"Sea Salt Matcha", price:210, group:"Standard drinks", desc:"Our signature matcha latte topped with a salty-sweet cream cloud.", look:{tint:"#9FB7A8",top:"#7FA04B",mid:"#F3EEDF",bot:"#F3EEDF",t:100,m:175,b:300,foam:true}},
     {id:"polvoron", name:"Polvoron Matcha", price:230, group:"Pop-up exclusives", desc:"Matcha over polvoron milk, topped with polvoron crumbs, like your favourite merienda.", look:{tint:"#C9A36B",top:"#7FA04B",mid:"#F3EEDF",bot:"#D9BC8C",t:92,m:148,b:212}},
-    {id:"coconut", name:"Coconut Cloud", price:230, group:"Pop-up exclusives", desc:"A fluffy matcha cream cloud floating on cold coconut water.", skip:["sweet"], look:{tint:"#9CC5A1",top:"#B9D18E",mid:"#E6EFE8",bot:"#E6EFE8",t:92,m:150,b:300}},
-    {id:"biscoff", name:"Biscoff Matcha", price:240, group:"Pop-up exclusives", desc:"Matcha over Biscoff milk in a cup lined with Biscoff spread, topped with Biscoff cookie crumbs.", look:{tint:"#C98B4E",top:"#7FA04B",mid:"#E2C49C",bot:"#E2C49C",t:92,m:150,b:300}}
+    {id:"coconut", name:"Coconut Cloud", price:230, group:"Pop-up exclusives", desc:"A fluffy matcha cream cloud floating on refreshing coconut water.", skip:["sweet"], look:{tint:"#9CC5A1",top:"#B9D18E",mid:"#E6EFE8",bot:"#E6EFE8",t:92,m:150,b:300}},
+    {id:"biscoff", name:"Cookie Butter Matcha", price:250, group:"Pop-up exclusives", desc:"Matcha over cookie butter milk in a cup lined with cookie butter spread, topped with cookie crumbs.", look:{tint:"#C98B4E",top:"#7FA04B",mid:"#E2C49C",bot:"#E2C49C",t:92,m:150,b:300}}
   ],
   options: [
     {key:"powder", label:"Matcha", choices:["Classic","Bold","Velvet"], add:{"Bold":30,"Velvet":30},
