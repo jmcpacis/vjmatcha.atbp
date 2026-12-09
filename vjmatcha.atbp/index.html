@@ -480,13 +480,11 @@ function renderPay(force){
   if (t.paid){
     box.innerHTML = `<h3><span class="ck">✓</span>Paid, salamat!</h3><p>${peso(t.total)} by ${t.pay === "qr" ? "GCash or Maya" : "cash"}.</p>`;
   } else if (t.pay === "qr" && t.sent){
-    box.innerHTML = `<h3>Payment sent</h3><p>The cashier will confirm your ${peso(t.total)}${t.ref ? ` (ref no. ${esc(t.ref)})` : ""}. This turns green once it's checked.</p><button type="button" class="link" data-act="edit">Change reference no.</button>`;
+    box.innerHTML = `<h3>Payment sent</h3><p>Show your GCash receipt to the cashier so they can confirm your ${peso(t.total)}. This turns green once it's checked.</p>`;
   } else if (t.pay === "qr"){
     box.innerHTML = `<h3>Pay ${peso(t.total)} by GCash or Maya</h3>
       ${P.qr ? `<img class="qr" src="${esc(P.qr)}" alt="QR code for paying vj matcha atbp."><p class="hint">Press and hold the QR to save it. Then open GCash or Maya, tap Scan QR, and choose the saved photo.</p>` : ""}
       ${P.number ? `<p class="hint">${P.qr ? "Or send" : "Send"} it with Send Money to <b>${esc(P.number)}</b>${P.name ? ` (${esc(P.name)})` : ""}.</p>` : ""}
-      <label class="lbl" for="ref">Reference no. from your receipt</label>
-      <input type="text" id="ref" maxlength="24" autocomplete="off" autocapitalize="characters" placeholder="e.g. 1009 876 543210" value="${esc(t.ref || "")}">
       <button type="button" class="btn" data-act="sent">I've paid</button>
       <p class="err" id="payErr" role="alert"></p>
       <button type="button" class="link" data-act="cash">Pay with cash instead</button>`;
@@ -552,9 +550,8 @@ $("place").addEventListener("click", () => {
 $("payBox").addEventListener("click", e => {
   const b = e.target.closest("[data-act]"); if (!b || !ticket) return;
   const act = b.dataset.act;
-  if (act === "edit"){ ticket.sent = false; renderPay(true); $("ref").focus(); return; }
   const method = act === "cash" ? "cash" : "qr";
-  const ref = act === "sent" ? $("ref").value.trim() : "";
+  const ref = "";
   b.disabled = true;
   api("setPayment", ticket.id, method, ref).then(s => {
     if (act === "sent") ticket.sent = true;
